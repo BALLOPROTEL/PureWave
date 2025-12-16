@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulaire de contact</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      
+     
+    }
+
+    form {
+      background-color: #fff;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 500px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0 20px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    label {
+      font-weight: bold;
+      margin-top: 15px;
+      display: block;
+    }
+
+    input[type="checkbox"] {
+      margin-right: 10px;
+    }
+
+    button {
+      background-color: #0066cc;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #004b99;
+    }
+  </style>
+</head>
+<body>
+
+<form action="traitement-formulaire.php" method="POST">
+  <input type="text" name="prenom" placeholder="Prénom" required>
+  <input type="text" name="societe" placeholder="Société" required>
+  <input type="text" name="code_postal" placeholder="Code Postal" required>
+  <input type="email" name="email" placeholder="Email" required>
+  <input type="tel" name="telephone" placeholder="Téléphone" required>
+
+  <label for="secteur_activite">Secteur d'activité :</label>
+  <select name="secteur_activite" required>
+    <option>Coaching / Mentorat</option>
+    <option>E-commerce / Dropshipping</option>
+    <option>Restauration</option>
+    <option>Formation en ligne</option>
+    <option>Immobilier / Agence immobilière</option>
+    <option>Bien-être / Beauté</option>
+    <option>Artisan / Construction / Rénovation</option>
+    <option>Profession libérale</option>
+  </select>
+
+  <label>Défis actuels :</label>
+  <input type="checkbox" name="defis[]" value="Générer du CA"> Générer du CA<br>
+  <input type="checkbox" name="defis[]" value="Générer plus de prospects qualifiés"> Générer plus de prospects qualifiés<br>
+  <input type="checkbox" name="defis[]" value="Améliorer mon tunnel de vente"> Améliorer mon tunnel de vente<br>
+  <input type="checkbox" name="defis[]" value="Automatiser mes process internes"> Automatiser mes process internes<br>
+  <input type="checkbox" name="defis[]" value="Etre accompagné(e) de A à Z"> Être accompagné(e) de A à Z<br>
+
+  <label>Réseaux sociaux :</label>
+  <input type="text" name="site_web" placeholder="Site web">
+  <input type="text" name="facebook" placeholder="Facebook">
+  <input type="text" name="instagram" placeholder="Instagram">
+  <input type="text" name="tiktok" placeholder="TikTok">
+  <input type="text" name="linkedin" placeholder="LinkedIn">
+
+  <button type="submit">Envoyer</button>
+</form>
+<script>
+(function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="wc4X3JU45d9Pcp1htRlWm";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+</script>
+</body>
+</html>

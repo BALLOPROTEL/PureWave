@@ -1,0 +1,64 @@
+Voici une **section `login` propre et responsive** que tu peux ajouter à ton projet PureWave, réservée aux **administrateurs**. Elle s’intègre facilement dans ton HTML.
+
+---
+
+### ✅ **Section Login pour admin (HTML)**
+
+Ajoute cette section juste après `<header>` ou sur une page dédiée (ex: `admin-login.php`) :
+
+```html
+<section class="admin-login" id="admin-login" style="padding: 60px 20px; max-width: 500px; margin: auto; font-family: Arial, sans-serif;">
+  <div class="heading" style="text-align: center; margin-bottom: 30px;">
+    <span>PureWave</span>
+    <h3>Connexion Administrateur</h3>
+  </div>
+
+  <form action="admin-dashboard.php" method="POST" style="display: flex; flex-direction: column; gap: 20px;">
+    <input type="text" name="admin_username" placeholder="Identifiant" required
+           style="padding: 12px; border: 1.5px solid #3db3cc; border-radius: 5px; font-size: 16px; outline: none;">
+
+    <input type="password" name="admin_password" placeholder="Mot de passe" required
+           style="padding: 12px; border: 1.5px solid #3db3cc; border-radius: 5px; font-size: 16px; outline: none;">
+
+    <input type="submit" value="Se connecter"
+           style="background-color: #3db3cc; color: white; padding: 12px; font-size: 16px; border: none; border-radius: 5px; cursor: pointer; transition: background-color 0.3s;">
+  </form>
+
+  <p style="text-align: center; font-size: 14px; margin-top: 15px;">Accès réservé aux membres de l’équipe PureWave</p>
+</section>
+```
+
+---
+
+### 🔒 **Code PHP minimal pour traitement (admin-dashboard.php)**
+
+> Facultatif, à ajouter si tu veux un traitement côté serveur (ex: pour valider le login) :
+
+```php
+<?php
+// admin-dashboard.php
+
+session_start();
+
+$admin_user = 'admin';
+$admin_pass = '1234'; // 🔒 À remplacer par un système sécurisé
+
+if ($_POST['admin_username'] === $admin_user && $_POST['admin_password'] === $admin_pass) {
+    $_SESSION['admin'] = true;
+    header("Location: dashboard.php");
+    exit();
+} else {
+    echo "Identifiant ou mot de passe incorrect.";
+}
+?>
+```
+
+---
+
+### ✅ Tu peux aussi :
+
+* Ajouter une **protection par session** (`session_start`, etc.).
+* Créer un vrai espace admin (`dashboard.php`) protégé.
+* Ajouter une **case "Se souvenir de moi"** ou un lien "Mot de passe oublié".
+
+Souhaites-tu que je t’aide à construire aussi la page `dashboard.php` (espace d’administration) ?
